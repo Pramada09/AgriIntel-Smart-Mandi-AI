@@ -79,6 +79,16 @@ python run_smart_mandi.py
 ```text
 http://127.0.0.1:8000
 ```
+## 📸 Project Screenshots
+
+### Home Page
+<img width="1896" height="905" alt="home page" src="https://github.com/user-attachments/assets/ad25b56d-e865-417e-96e8-c11f0ddd4b66" />
+
+### Crop Recommendation
+<img width="1547" height="892" alt="crop recommendation" src="https://github.com/user-attachments/assets/713efefe-ad1b-44ef-a5ce-44c58bc2c730" />
+
+### Tomato Disease Detection
+<img width="1532" height="915" alt="diseaes prediction" src="https://github.com/user-attachments/assets/756324f4-f580-43da-8734-b046837c4f79" />
 
 ## 📊 Project Information
 
