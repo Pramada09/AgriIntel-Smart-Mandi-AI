@@ -1,0 +1,28 @@
+smart app powershell command use
+
+
+terminal 1 window poweshell
+
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\WINDOWS\system32>  cd "P:\Smart_Mandi_AI_Python314\Smart_Mandi_AI_Connected"
+PS P:\Smart_Mandi_AI_Python314\Smart_Mandi_AI_Connected> .\.venv\Scripts\python.exe -m uvicorn backend:app --host 127.0.0.1 --port 8000
+
+terminal 2 wp
+
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\WINDOWS\system32> cd "P:\Smart_Mandi_AI_Python314\Smart_Mandi_AI_Connected"
+PS P:\Smart_Mandi_AI_Python314\Smart_Mandi_AI_Connected> .\.venv_torch\Scripts\python.exe -m uvicorn disease_api:app --host 127.0.0.1 --port 8001
+
+############terminal 3 wp
+PS P:\Smart_Mandi_AI_Python314\Smart_Mandi_AI_Connected> .\.venv_torch\Scripts\python.exe -c "import torch,numpy,PIL; print('TORCH DISEASE ENV READY')"
+TORCH DISEASE ENV READY
+PS P:\Smart_Mandi_AI_Python314\Smart_Mandi_AI_Connected> .\.venv_torch\Scripts\python.exe -m uvicorn disease_api:app --host 127.0.0.1 --port 8001
+
+terminal 4 wp
+
+PS C:\WINDOWS\system32> cd "P:\Smart_Mandi_AI_Python314\Smart_Mandi_AI_Connected" 
+sagale command karnya sathii use kar

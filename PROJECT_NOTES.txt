@@ -1,0 +1,1 @@
+Smart Mandi local prototype. Run `python run_smart_mandi.py` with Python 3.14.x 64-bit. The FastAPI backend loads models/tomato_disease_cnn.keras.

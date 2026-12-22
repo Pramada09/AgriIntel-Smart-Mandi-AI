@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Mandi | Farmer Intelligence</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark"><i data-lucide="sprout" class="pro-icon" aria-hidden="true"></i></div><div><b>Smart Mandi</b><small>Farmer Intelligence</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav" href="#crop"><i data-lucide="wheat" class="pro-icon" aria-hidden="true"></i> <span>Crop Advisor</span></a>
+      <a class="nav" href="#soil"><i data-lucide="flask-conical" class="pro-icon" aria-hidden="true"></i> <span>Soil Analysis</span></a>
+      <a class="nav" href="#weather"><i data-lucide="sun" class="pro-icon" aria-hidden="true"></i> <span>Weather & Rainfall</span></a>
+      <a class="nav" href="#disease"><i data-lucide="camera" class="pro-icon" aria-hidden="true"></i> <span>Plant Health</span></a>
+      <a class="nav" href="#market"><i data-lucide="chart-no-axes-combined" class="pro-icon" aria-hidden="true"></i> <span>Mandi Forecast</span></a>
+      <div class="sidebar-bottom"><div class="help-card"><span><i data-lucide="leaf" class="pro-icon" aria-hidden="true"></i></span><b>Grow smarter</b><p>Use farm information to make more informed decisions.</p></div><small>SMART MANDI · DEMO EDITION</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">FARMER DASHBOARD</div><h1>Good farming starts with good decisions.</h1><p class="muted">Your farm, weather, crop and market insights in one place.</p></div>
+        <div class="top-actions"><select id="languageSelect" class="language-select" aria-label="Choose language"><option value="en">English</option><option value="mr">मराठी</option><option value="hi">हिन्दी</option></select><span class="live-pill"><i></i> Weather service</span><button class="profile"><i data-lucide="user-round" class="pro-icon" aria-hidden="true"></i></button></div>
+      </header>
+
+      <section class="location-row">
+        <div><span class="muted">FARM LOCATION</span><div class="location-input"><span><i data-lucide="map-pin" class="pro-icon" aria-hidden="true"></i></span><input id="city" value="Pune" aria-label="Farm city" /><button id="loadWeather">Update</button></div></div>
+        <div class="date-chip"><i data-lucide="calendar-days" class="pro-icon" aria-hidden="true"></i> <span id="today"></span></div>
+      </section>
+
+      <section id="overview" class="section">
+        <div class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>Farm overview</h2></div><span class="tag">Decision support</span></div>
+        <div class="metric-grid">
+          <article class="metric"><div class="metric-icon green"><i data-lucide="thermometer" class="pro-icon" aria-hidden="true"></i></div><span>Current temperature</span><strong id="tempNow">--°C</strong><small id="weatherDesc">Loading weather…</small></article>
+          <article class="metric"><div class="metric-icon blue"><i data-lucide="droplets" class="pro-icon" aria-hidden="true"></i></div><span>Humidity</span><strong id="humidityNow">--%</strong><small>Current conditions</small></article>
+          <article class="metric"><div class="metric-icon amber"><i data-lucide="cloud-rain" class="pro-icon" aria-hidden="true"></i></div><span>Rainfall today</span><strong id="rainNow">-- mm</strong><small>Forecast estimate</small></article>
+          <article class="metric"><div class="metric-icon purple"><i data-lucide="sprout" class="pro-icon" aria-hidden="true"></i></div><span>Crop suitability</span><strong id="suitability">Not set</strong><small>Based on your soil inputs</small></article>
+        </div>
+      </section>
+
+      <section id="crop" class="section panel">
+        <div class="section-heading"><div><div class="eyebrow">PERSONALISED FARMING</div><h2>Crop recommendation</h2><p class="muted">Enter soil and farm conditions to see suitable crop options.</p></div><span class="step-number">01</span></div>
+        <label class="soil-mode-field">Do you have a soil test report?
+          <select id="soilMode">
+            <option value="lab">Yes, I have a soil test report</option>
+            <option value="farmer">No, I don't have a soil test</option>
+          </select>
+        </label>
+        <div class="form-grid">
+          <div id="labFields" style="display:contents">
+            <label>Nitrogen (N), kg/ha<input id="n" type="number" value="80" min="0" max="200"></label>
+            <label>Phosphorus (P), kg/ha<input id="p" type="number" value="40" min="0" max="200"></label>
+            <label>Potassium (K), kg/ha<input id="k" type="number" value="40" min="0" max="200"></label>
+            <label>Soil pH<input id="ph" type="number" value="6.5" min="0" max="14" step="0.1"></label>
+          </div>
+          <div id="weatherFields" style="display:contents">
+            <label>Temperature (&deg;C) - automatic<input id="cropTemp" type="number" value="25"></label>
+            <label>Humidity (%) - automatic<input id="cropHumidity" type="number" value="70" min="0" max="100"></label>
+            <label>Rainfall (mm) - automatic<input id="rainfall" type="number" value="100" min="0"></label>
+          </div>
+          <label>Soil type<select id="soilType"><option>Black soil</option><option>Alluvial soil</option><option>Red soil</option><option>Laterite soil</option><option>Sandy soil</option><option>Clay soil</option></select></label>
+        </div>
+        <div id="farmerFields" style="display:none">
+          <label>How do you water your farm?
+            <select id="irrigationType">
+              <option>Rainfed (rain only)</option>
+              <option>Well water</option>
+              <option>Borewell</option>
+              <option>Canal water</option>
+              <option>Drip or sprinkler</option>
+            </select>
+          </label>
+          <p class="muted small">Weather information is collected automatically for your selected location.</p>
+        </div>
+        <div class="action-row"><button class="primary" id="recommendBtn"><i data-lucide="sparkles" class="pro-icon" aria-hidden="true"></i> Analyse my farm</button><span class="muted small">Prototype guidance; confirm with a soil test and local agriculture expert.</span></div>
+        <div id="cropResults" class="result-grid">
+          <div class="result-placeholder"><span><i data-lucide="wheat" class="pro-icon" aria-hidden="true"></i></span><b>Your crop insights will appear here</b><p>Enter your farm details and select Analyse my farm.</p></div>
+        </div>
+      </section>
+
+      <section id="soil" class="section two-col">
+        <article class="panel">
+          <div class="section-heading"><div><div class="eyebrow">SOIL HEALTH</div><h2>Soil analysis</h2></div><span class="step-number">02</span></div>
+          <p class="muted">A quick interpretation of the N-P-K and pH values you entered above.</p>
+          <div id="soilAnalysis" class="soil-analysis"><div class="soil-symbol"><i data-lucide="flask-conical" class="pro-icon" aria-hidden="true"></i></div><b>Waiting for your soil values</b><p>Run the crop analysis to see a simple soil interpretation.</p></div>
+          <div class="note">For reliable nutrient status, use a laboratory soil test. This tool does not replace certified soil testing.</div>
+        </article>
+        <article class="panel">
+          <div class="section-heading"><div><div class="eyebrow">FARMER ACTION PLAN</div><h2>Recommendations</h2></div><span class="step-number">03</span></div>
+          <ul id="recommendations" class="recommend-list"><li><i data-lucide="sprout" class="pro-icon" aria-hidden="true"></i> Add your farm details to receive practical suggestions.</li><li><i data-lucide="droplets" class="pro-icon" aria-hidden="true"></i> Check local irrigation and drainage conditions.</li><li><i data-lucide="leaf" class="pro-icon" aria-hidden="true"></i> Consult your local Krishi Vigyan Kendra for region-specific advice.</li></ul>
+        </article>
+      </section>
+
+      <section id="weather" class="section panel">
+        <div class="section-heading"><div><div class="eyebrow">PLAN AHEAD</div><h2>Weather & 7-day rainfall outlook</h2><p class="muted">Forecast is retrieved for the city entered above.</p></div><span class="step-number">04</span></div>
+        <div id="weatherStatus" class="status-line">Connecting to weather service…</div>
+        <div id="forecastGrid" class="forecast-grid"></div>
+        <p class="footnote">Weather data requires an internet connection and is supplied by Open-Meteo. Forecasts can change; check official local alerts before farm operations.</p>
+      </section>
+
+      <section id="disease" class="section panel">
+        <div class="section-heading"><div><div class="eyebrow">PLANT HEALTH CHECK</div><h2>Upload a crop photo</h2><p class="muted">Add a clear photo of the affected leaf or plant.</p></div><span class="step-number">05</span></div>
+        <label class="field-label">Select crop for disease screening
+          <select id="plantCrop">
+            <option value="Tomato">Tomato</option>
+            <option value="Onion">Onion</option>
+            <option value="Potato">Potato</option>
+            <option value="Other">Other crop</option>
+          </select>
+        </label>
+        <div class="upload-layout">
+          <div class="upload-box">
+            <div id="uploadPreview" class="upload-preview">Plant photo</div>
+            <label for="plantPhoto"><b>Choose from gallery</b></label>
+            <span>JPG, PNG or WEBP ? Max 10 MB</span>
+            <input id="plantPhoto" type="file" accept="image/*">
+            <button type="button" id="openCamera" class="secondary">Take photo</button>
+            <input id="cameraPhoto" type="file" accept="image/*" capture="environment" hidden>
+          </div>
+          <div class="upload-info"><h3>AI plant disease detection</h3><p>Currently supports Tomato disease screening only. Other crops are not yet supported.</p><div class="notice">AI screening is a decision-support tool, not a laboratory diagnosis. Confirm serious symptoms with an agriculture officer before treatment.</div><div class="action-row"><button id="analyzeDisease" class="primary" disabled><i data-lucide="search" class="pro-icon" aria-hidden="true"></i> Analyse disease</button><span id="diseaseStatus" class="muted small">Choose a photo to begin.</span></div><button id="photoHelp" class="secondary">How to take a useful photo</button></div>
+        </div>
+        <div id="photoTips" class="tips hidden">Take a sharp photo in natural daylight, focus on one affected leaf, include the whole leaf, avoid shadows, and upload an original image without filters.</div>
+        <div id="diseaseResult" class="disease-result hidden"></div>
+      </section>
+
+      <section id="market" class="section panel">
+        <div class="section-heading"><div><div class="eyebrow">SELL WITH INSIGHT</div><h2>7-day mandi price forecast</h2><p class="muted">Illustrative planning chart. Replace demo values with your trained forecasting model and current mandi data.</p></div><span class="step-number">06</span></div>
+        <div class="market-controls"><label>Crop<select id="marketCrop"><option>Tomato</option><option>Onion</option><option>Potato</option><option>Wheat</option><option>Soybean</option></select></label><label>Mandi / district<input id="marketLocation" value="Pune"></label><span class="demo-label">ILLUSTRATIVE DEMO DATA</span></div>
+        <div class="chart-wrap"><canvas id="priceChart" width="900" height="280" aria-label="Seven day indicative price forecast chart"></canvas></div>
+        <div id="priceTable" class="price-table"></div>
+<div class="live-mandi-panel">
+  <h3>Live Mandi Prices</h3>
+  <p id="liveMandiStatus">Loading current market rates...</p>
+  <div id="liveMandiTable" class="price-table"></div>
+  <small>Source: Government of India data.gov.in ? Rates in ? per quintal</small>
+</div>
+      </section>
+
+      <footer><b>Smart Mandi</b><span>Built for farmer decision support · Prototype edition</span><a href="https://www.agmarknet.gov.in/" target="_blank" rel="noreferrer">Check official mandi prices ↗</a></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+  <script src="language.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>window.addEventListener("load",function(){if(window.lucide){lucide.createIcons();}});</script>
+</body>
+</html>

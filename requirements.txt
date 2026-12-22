@@ -1,0 +1,7 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+python-multipart==0.0.20
+Pillow>=12.0.0
+numpy==2.3.3
+# TensorFlow 2.22.0 release candidate is the available CPython 3.14 Windows build.
+tensorflow==2.22.0rc1
